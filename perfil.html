@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi perfil - RustJaleo</title><meta name="description" content="Entra con Steam y mira tus estadísticas en RustJaleo."><meta property="og:title" content="Mi perfil - RustJaleo"><meta property="og:description" content="Entra con Steam y mira tus estadísticas en RustJaleo."><meta property="og:image" content="https://rustjaleo.github.io/fondo_clasificacion.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161412"><link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head>
+<body class="perfil" data-fondo="clasificacion">
+<div class="back" aria-hidden="true"><video class="art" poster="fondo_clasificacion.jpg" muted loop playsinline preload="none"></video></div>
+<header class="menu"><a class="logo" href="index.html"><img src="logo.jpg" alt="RustJaleo, inicio"></a>
+<nav aria-label="Páginas"><a href="index.html">Jugar</a><a href="clasificacion.html">Clasificación</a><a href="perfil.html" aria-current=page>Mi perfil</a><a href="wipes.html">Wipes</a><a href="mapa.html">Mapa</a><a href="guia.html">Empezar de cero</a><a href="bases.html">Bases</a><a href="discord.html">Discord</a><a href="tiktok.html">TikTok</a><a href="reglas.html">Reglas</a><a href="entrar.html">Cómo entrar</a></nav><p class="live" id="live"><i></i><span>Conectando…</span></p>
+<button id="burger" type="button" aria-expanded="false">Menú</button></header>
+<main>
+<section id="enter"><h1>Tus estadísticas</h1><p class="lead">Entra con Steam y mira tus kills, raideos y todo lo que llevas en este wipe.</p>
+<p class="acts"><button class="btn steam" id="steam" type="button">Entrar con Steam</button><a class="btn" href="clasificacion.html">Ver la clasificación</a></p>
+<p class="note">Escribes tu contraseña en la página oficial de Steam, nunca aquí. Steam solo nos dice tu número de cuenta, y se queda en este navegador.</p></section>
+<p class="lead" id="wait" hidden>Buscando tus estadísticas…</p>
+<section id="me" hidden><p class="lead" id="mtag"></p><h1 id="mname"></h1><p class="lead" id="mtext"></p>
+<ul class="stats" id="mstats"></ul>
+<div id="mpast" hidden><h2>Todos los wipes juntos</h2><ul class="sums" id="msums"></ul></div>
+<p class="acts"><a class="btn" href="clasificacion.html">Ver la clasificación</a><button class="btn" id="share" type="button">Copiar enlace</button><button class="btn" id="leave" type="button">Salir</button></p>
+<p class="note" id="msince"></p></section>
+<p class="legal">Servidor de la comunidad, sin relación con Facepunch Studios.</p></main>
+<script>window.DATOS={"generado":1798642683,"servidor":{"jugadores":25,"plazas":100},"conectar":"client.connect 85.56.93.182:28015","discord":"https://discord.gg/QypHVasDVN","reinicio":"08:00","mapa":"mapa.jpg","wipes":[{"tipo":"full","dia":"2027-01-05","hora":1799161200},{"tipo":"update","dia":"2027-01-07","hora":null},{"tipo":"full","dia":"2027-01-12","hora":1799766000},{"tipo":"map","dia":"2027-01-19","hora":1800370800},{"tipo":"full","dia":"2027-01-26","hora":1800975600},{"tipo":"map","dia":"2027-02-02","hora":1801580400}],"reglas":[{"titulo":"Reglas generales","puntos":["Respeto obligatorio entre jugadores y staff.","Prohibido cualquier tipo de racismo, acoso, amenazas o toxicidad extrema.","No se permite publicidad de otros servidores/comunidades."]},{"titulo":"Gameplay","puntos":["Servidor Full Vanilla Max 5.","Máximo 5 jugadores por equipo.","NO se permiten alianzas bajo ningún concepto.","Prohibido compartir loot, bases o realizar raids junto a otros equipos.","No se permiten alianzas temporales para PvP, raids o defensa.","Prohibido el griefing excesivo que impida jugar completamente a otro equipo."]},{"titulo":"Cheats y programas externos","puntos":["Tolerancia 0 con cheats, scripts, macros o exploits.","Prohibido abusar de bugs del juego o del mapa.","Cualquier sospecha podrá ser revisada por el staff."]},{"titulo":"Cuentas Steam","puntos":["NO aceptamos cuentas con VAC Ban inferior a 180 días.","Cuentas con múltiples bans recientes podrán ser expulsadas.","El uso de cuentas secundarias para evadir sanciones implica ban permanente."]},{"titulo":"Bases y raid","puntos":["Prohibido bloquear monumentos, carreteras o zonas clave del mapa.","Offline raids permitidas (Vanilla Experience)."]}],"clasificacion":{"desde":1798565400,"jugadores":[{"nombre":"leoN_^","puntos":{"barriles":36,"kills":2},"ultimo":{"barriles":8,"kills":10},"clave":"c865f0425707d749ab"},{"nombre":"SpicyPickleBooty","puntos":{"cientificos":10,"kills":2},"ultimo":{"cientificos":25,"kills":42},"clave":"b8ae86484b3f804745"},{"nombre":"Nikson","puntos":{"animales":1,"barriles":3,"kills":3},"ultimo":{"animales":16,"barriles":22,"kills":24},"clave":"cacd04fea611a0dafe"},{"nombre":"basser","puntos":{"animales":2,"barriles":147,"cientificos":2,"kills":1},"ultimo":{"animales":52,"barriles":98,"cientificos":51,"kills":34},"clave":"d084d6d9dfba11935c"},{"nombre":"BassMcKaY","puntos":{"animales":1,"barriles":117,"cientificos":12,"kills":3},"ultimo":{"animales":24,"barriles":76,"cientificos":41,"kills":28},"clave":"c57b1d115ae7596071"},{"nombre":"Spuddaby","puntos":{"animales":3,"barriles":17},"ultimo":{"animales":7,"barriles":16},"clave":"240fdd6654df73951b"},{"nombre":"MagicMike","puntos":{"animales":2,"barriles":1},"ultimo":{"animales":40,"barriles":56},"clave":"c29b660a76d698f119"},{"nombre":"sniper8572","puntos":{"animales":3,"barriles":157,"cientificos":6,"kills":3},"ultimo":{"animales":33,"barriles":47,"cientificos":29,"kills":6},"clave":"b238cd0bf038c40e22"},{"nombre":"Poisoned by raw cow milk.","puntos":{"animales":12,"barriles":66,"cientificos":76,"kills":10},"ultimo":{"animales":50,"barriles":92,"cientificos":50,"kills":74},"clave":"c96ba8dd4a73fd6e85"},{"nombre":"アンドリュー","puntos":{"barriles":1,"cientificos":1,"kills":4},"ultimo":{"barriles":21,"cientificos":39,"kills":68},"clave":"8fb7361eac3990ea3b"},{"nombre":"raposo4960","puntos":{"animales":6,"barriles":78,"kills":4},"ultimo":{"animales":35,"barriles":41,"kills":40},"clave":"9b35b2ef36013886b5"},{"nombre":"PEPE TORTILLAS","puntos":{"barriles":51,"cientificos":1,"kills":1},"ultimo":{"barriles":80,"cientificos":42,"kills":66},"clave":"b20919d862e6ba8081"},{"nombre":"Frager","puntos":{"animales":4,"barriles":107,"cientificos":1},"ultimo":{"animales":28,"barriles":75,"cientificos":22},"clave":"137097d3441869879e"},{"nombre":"ErChicken","puntos":{"kills":1},"ultimo":{"kills":81},"clave":"0877d460e5e95c7fd1"},{"nombre":"Mou","puntos":{"animales":2,"barriles":107,"cientificos":45,"kills":2},"ultimo":{"animales":17,"barriles":86,"cientificos":32,"kills":38},"clave":"1b0a2133b0d66ce285"},{"nombre":"picaporte fucsia","puntos":{"barriles":31,"kills":2},"ultimo":{"barriles":40,"kills":37},"clave":"d9cb7ebba8a4592c8a"},{"nombre":"GohanGamerr","puntos":{"animales":1,"barriles":7,"kills":9},"ultimo":{"animales":12,"barriles":27,"kills":12},"clave":"647aca004c80d47204"},{"nombre":"Pablo_A6","puntos":{"barriles":13,"kills":3},"ultimo":{"barriles":32,"kills":31},"clave":"44953c79d156c07d13"},{"nombre":"Bill_gates","puntos":{"animales":1,"barriles":35,"kills":1},"ultimo":{"animales":36,"barriles":51,"kills":51},"clave":"9a2d11656c8ff22096"},{"nombre":"Randy Lahey","puntos":{"animales":8,"barriles":79,"cientificos":1,"kills":2},"ultimo":{"animales":13,"barriles":17,"cientificos":12,"kills":23},"clave":"8939b3b914cf28a726"},{"nombre":"Kordelek","puntos":{"animales":1,"barriles":38,"kills":4},"ultimo":{"animales":5,"barriles":67,"kills":59},"clave":"c38dac2148a7407c46"},{"nombre":"BUJONEK","puntos":{"animales":4,"barriles":47,"cientificos":1},"ultimo":{"animales":6,"barriles":18,"cientificos":7},"clave":"5a3e4c385d8e1fde8a"},{"nombre":"Pequeño Gnomo","puntos":{"barriles":33},"ultimo":{"barriles":14},"clave":"902f9c9689afa7d8ee"},{"nombre":"1bLi","puntos":{"barriles":4},"ultimo":{"barriles":97},"clave":"5c5b11f77a776c877d"},{"nombre":"Simon","puntos":{"animales":2,"barriles":4},"ultimo":{"animales":8,"barriles":9},"clave":"43d47ea5d6171471a3"},{"nombre":"Tie Die","puntos":{"animales":3,"barriles":11},"ultimo":{"animales":27,"barriles":45},"clave":"887a3fdbcf6cb113a2"},{"nombre":"Бакспер","puntos":{"animales":3,"barriles":57,"cientificos":3,"kills":4},"ultimo":{"animales":37,"barriles":54,"cientificos":26,"kills":57},"clave":"b4a26ca200b6f1e3c6"},{"nombre":"Dr_Schultz","puntos":{"animales":3,"barriles":89,"cientificos":2,"kills":3},"ultimo":{"animales":22,"barriles":29,"cientificos":15,"kills":32},"clave":"98d79592c2a6e83a31"},{"nombre":"Evil Chindas","puntos":{"barriles":1,"kills":1},"ultimo":{"barriles":93,"kills":72},"clave":"a7903d7a3a8ce02308"},{"nombre":"ketzal","puntos":{"animales":1,"barriles":46,"kills":8},"ultimo":{"animales":3,"barriles":15,"kills":13},"clave":"b6c13b2b3442a6ba45"},{"nombre":"dropemaza","puntos":{"animales":5,"barriles":27,"cientificos":2,"kills":11},"ultimo":{"animales":34,"barriles":42,"cientificos":30,"kills":53},"clave":"ebc5d516331ca49f72"},{"nombre":"𝕭𝖆𝖛𝖆𝖗𝖎𝖆","puntos":{"barriles":49,"kills":1},"ultimo":{"barriles":28,"kills":9},"clave":"ab1612127b2643af6c"},{"nombre":"megastack1","puntos":{"barriles":45,"kills":1},"ultimo":{"barriles":77,"kills":65},"clave":"90dc0742fb15ad15f1"},{"nombre":"Calvo","puntos":{"barriles":6,"cientificos":1},"ultimo":{"barriles":38,"cientificos":21},"clave":"3a7ac92e57d044533f"},{"nombre":"ElFary2_","puntos":{"barriles":11},"ultimo":{"barriles":78},"clave":"9a66982473f8a12bfe"},{"nombre":"Eskanor","puntos":{"barriles":19,"cientificos":2,"kills":5},"ultimo":{"barriles":88,"cientificos":45,"kills":3},"clave":"883c654ca32ecd143e"},{"nombre":"a.lopez.iglesiass","puntos":{"animales":1,"barriles":63,"kills":3},"ultimo":{"animales":25,"barriles":39,"kills":39},"clave":"a6c0f82f3d09e392eb"},{"nombre":"Ducky Ducky","puntos":{"barriles":1},"ultimo":{"barriles":89},"clave":"a537de0451a555a436"},{"nombre":"chichon","puntos":{"barriles":21,"kills":3},"ultimo":{"barriles":48,"kills":50},"clave":"8866f5b77f71c98782"},{"nombre":"WanetutyL55","puntos":{"barriles":2,"kills":2},"ultimo":{"barriles":30,"kills":27},"clave":"4a9e027afb09434295"},{"nombre":"qiriix","puntos":{"animales":1,"barriles":35,"cientificos":1,"kills":3},"ultimo":{"animales":57,"barriles":82,"cientificos":13,"kills":75},"clave":"c360ef00de323d3937"},{"nombre":"✪ m.r.DIED✪","puntos":{"kills":4},"ultimo":{"kills":29},"clave":"b36d83af6b12b7f063"},{"nombre":"pecco","puntos":{"animales":12,"barriles":81,"cientificos":19,"kills":2},"ultimo":{"animales":44,"barriles":65,"cientificos":35,"kills":46},"clave":"5af3afdcbf7c9b9dcf"},{"nombre":"yusnielr749","puntos":{"barriles":1},"ultimo":{"barriles":60},"clave":"9335e354c607e62dbf"},{"nombre":"Femboy Furry Twink","puntos":{"barriles":2},"ultimo":{"barriles":20},"clave":"902278845927604686"},{"nombre":"KB | BARDAK-05","puntos":{"animales":1,"barriles":8,"cientificos":1,"kills":3},"ultimo":{"animales":21,"barriles":25,"cientificos":14,"kills":22},"clave":"a32cb6a4b301aa13fd"},{"nombre":"SpartanJr92","puntos":{"barriles":26,"cientificos":1},"ultimo":{"barriles":13,"cientificos":1},"clave":"982bb136a25e07e27b"},{"nombre":"yuk1","puntos":{"animales":1,"barriles":52,"cientificos":3,"kills":22},"ultimo":{"animales":2,"barriles":10,"cientificos":11,"kills":19},"clave":"57968633cf544c64ea"},{"nombre":"Tincho","puntos":{"animales":3,"barriles":156,"kills":5},"ultimo":{"animales":41,"barriles":64,"kills":58},"clave":"f41657b9ec274dd493"},{"nombre":"blas","puntos":{"cientificos":13},"ultimo":{"cientificos":5},"clave":"fc715a1b1a97213cc0"},{"nombre":"Donatello","puntos":{"animales":1,"barriles":99,"cientificos":1,"kills":6},"ultimo":{"animales":49,"barriles":79,"cientificos":43,"kills":67},"clave":"71e63afdec4579f3ac"},{"nombre":"jpastorg96","puntos":{"barriles":2,"cientificos":4,"kills":1},"ultimo":{"barriles":5,"cientificos":24,"kills":2},"clave":"3ad60f7237233b3b3b"},{"nombre":"Kurczakotomiesz","puntos":{"barriles":62},"ultimo":{"barriles":68},"clave":"84811c1f4a42c4535e"},{"nombre":"Emilio","puntos":{"barriles":66,"cientificos":1,"kills":2},"ultimo":{"barriles":84,"cientificos":40,"kills":64},"clave":"3106286022713e8987"},{"nombre":"Bakano 666","puntos":{"barriles":94,"cientificos":3,"kills":3},"ultimo":{"barriles":36,"cientificos":23,"kills":20},"clave":"3e2639ae76e058c263"},{"nombre":"Mar1004","puntos":{"animales":5,"barriles":6,"cientificos":2,"kills":1},"ultimo":{"animales":15,"barriles":6,"cientificos":8,"kills":5},"clave":"a7a9bbfc64df38fc69"},{"nombre":"водитель по губам","puntos":{"animales":1,"barriles":11,"kills":5},"ultimo":{"animales":56,"barriles":94,"kills":80},"clave":"2bc2311e10521a333f"},{"nombre":"That Fucking Bird That I Hate","puntos":{"animales":2,"barriles":66,"kills":3},"ultimo":{"animales":10,"barriles":23,"kills":25},"clave":"38ffb5dad6143507e2"},{"nombre":"Cancer","puntos":{"animales":9,"barriles":175,"cientificos":2,"kills":6,"raideos":1},"ultimo":{"animales":46,"barriles":70,"cientificos":37,"kills":62,"raideos":2},"clave":"b89d64d98d1207f5f8"},{"nombre":"ducky","puntos":{"animales":1,"barriles":42,"cientificos":10,"kills":1},"ultimo":{"animales":54,"barriles":85,"cientificos":47,"kills":77},"clave":"810b1e5535636047fa"},{"nombre":"VFUE","puntos":{"cientificos":15,"kills":1},"ultimo":{"cientificos":18,"kills":33},"clave":"8c7267ed7953cdc2af"},{"nombre":"TeJeRoXxX","puntos":{"animales":1,"barriles":57,"cientificos":91,"kills":12,"raideos":1},"ultimo":{"animales":23,"barriles":91,"cientificos":49,"kills":70,"raideos":1},"clave":"b8223e6bede3d0fb89"},{"nombre":"masiugrannykiller","puntos":{"animales":2,"barriles":21,"kills":1},"ultimo":{"animales":30,"barriles":50,"kills":35},"clave":"042906d34c40227680"},{"nombre":"helderflpires","puntos":{"animales":1,"barriles":150,"kills":1},"ultimo":{"animales":26,"barriles":44,"kills":49},"clave":"00168bedf33e4fe079"},{"nombre":"PALETAS JONSON","puntos":{"kills":1},"ultimo":{"kills":14},"clave":"ed5331c1c118fd5ccc"},{"nombre":"TPWK7","puntos":{"barriles":3},"ultimo":{"barriles":55},"clave":"2bf76577c75f5c74b2"},{"nombre":"davidmiya17","puntos":{"animales":2,"barriles":31,"kills":4},"ultimo":{"animales":32,"barriles":53,"kills":44},"clave":"c4af2521fe2267432c"},{"nombre":"h1speR","puntos":{"animales":3,"barriles":8,"cientificos":2,"kills":11},"ultimo":{"animales":14,"barriles":1,"cientificos":9,"kills":21},"clave":"49aa7760bca21f3754"},{"nombre":"twitch_bunyr","puntos":{"animales":2,"barriles":144,"cientificos":2,"kills":2},"ultimo":{"animales":53,"barriles":81,"cientificos":44,"kills":69},"clave":"f3bcaf55a93fa2dc79"},{"nombre":"p1tbull","puntos":{"animales":3,"barriles":8,"cientificos":8,"kills":11},"ultimo":{"animales":9,"barriles":12,"cientificos":52,"kills":76},"clave":"e4d3197c636ae1fc62"},{"nombre":"weby","puntos":{"barriles":3,"kills":1},"ultimo":{"barriles":31,"kills":26},"clave":"59839d3e0b04c4190e"},{"nombre":"angeliyoo","puntos":{"barriles":20},"ultimo":{"barriles":43},"clave":"971265fa0c065fa33b"},{"nombre":"khempape","puntos":{"animales":1,"barriles":121,"cientificos":1,"kills":19},"ultimo":{"animales":47,"barriles":87,"cientificos":4,"kills":71},"clave":"07451c75745270e11c"},{"nombre":"SUC","puntos":{"barriles":2},"ultimo":{"barriles":62},"clave":"c0ac551c9cd6043992"},{"nombre":"OCO6A777","puntos":{"kills":1},"ultimo":{"kills":4},"clave":"0bfb3d9103fb40cb19"},{"nombre":"platanopatuculo","puntos":{"animales":2,"barriles":80,"cientificos":1,"kills":4},"ultimo":{"animales":31,"barriles":46,"cientificos":20,"kills":48},"clave":"a2df169782ba62cef2"},{"nombre":"Garrafon di vino","puntos":{"barriles":197,"cientificos":1,"kills":6},"ultimo":{"barriles":73,"cientificos":28,"kills":47},"clave":"618677f2cee0327a4e"},{"nombre":"RuiZz","puntos":{"barriles":54,"cientificos":3,"kills":2},"ultimo":{"barriles":2,"cientificos":6,"kills":11},"clave":"c90c7e5d285f10af31"},{"nombre":"cristiann","puntos":{"barriles":18,"kills":4},"ultimo":{"barriles":26,"kills":17},"clave":"471b3b66f7cab30de8"},{"nombre":"SHΔDØW-Topa","puntos":{"animales":1,"barriles":5,"kills":4},"ultimo":{"animales":59,"barriles":52,"kills":73},"clave":"53016563f8dc45ba4c"},{"nombre":"Nandoooo","puntos":{"barriles":39,"kills":2},"ultimo":{"barriles":4,"kills":7},"clave":"c761550aaeacafc1f5"},{"nombre":"ExoticMoha","puntos":{"barriles":17,"cientificos":1,"kills":2},"ultimo":{"barriles":90,"cientificos":48,"kills":41},"clave":"ae5d0443e9d0cc10c3"},{"nombre":"dlrjcb","puntos":{"barriles":19},"ultimo":{"barriles":61},"clave":"3d7efd97e12a72f045"},{"nombre":"КВН отец","puntos":{"animales":3,"barriles":4,"kills":1},"ultimo":{"animales":18,"barriles":24,"kills":18},"clave":"d73c9d552af4338a62"},{"nombre":"TRALALELO ISRAELO","puntos":{"barriles":56,"cientificos":1},"ultimo":{"barriles":34,"cientificos":16},"clave":"46f36615f8d079df96"},{"nombre":"клянусь","puntos":{"animales":1,"barriles":118,"cientificos":4,"kills":5},"ultimo":{"animales":38,"barriles":63,"cientificos":34,"kills":52},"clave":"4b6b52dfa51f32e32e"},{"nombre":"mentos","puntos":{"animales":1},"ultimo":{"animales":4},"clave":"8f24ab16d0a1422d68"},{"nombre":"Ford Enjoyer","puntos":{"animales":1,"barriles":18,"kills":1},"ultimo":{"animales":11,"barriles":33,"kills":15},"clave":"de9cd8cefdcea1cea1"},{"nombre":"Leyston11","puntos":{"barriles":5},"ultimo":{"barriles":37},"clave":"4135f7565eea485737"},{"nombre":"shmeckle","puntos":{"animales":1,"barriles":125,"cientificos":1,"kills":5,"raideos":1},"ultimo":{"animales":19,"barriles":71,"cientificos":19,"kills":61,"raideos":3},"clave":"acdedae16ad064e91e"},{"nombre":"Heraunt","puntos":{"barriles":92},"ultimo":{"barriles":72},"clave":"2686a4af720f835e32"},{"nombre":"IZKRA","puntos":{"animales":6,"barriles":59,"cientificos":4},"ultimo":{"animales":42,"barriles":66,"cientificos":36},"clave":"e88a92cce4c97172c0"},{"nombre":"JOSE ANTONIO PRIMO DE RIVERA","puntos":{"barriles":2},"ultimo":{"barriles":96},"clave":"c6c12827b0e2f71de9"},{"nombre":"CABRELLI","puntos":{"animales":1,"barriles":23,"cientificos":1,"kills":3},"ultimo":{"animales":39,"barriles":57,"cientificos":31,"kills":56},"clave":"1e6c2efee0f8ab2b24"},{"nombre":"ElPaco16","puntos":{"barriles":7,"cientificos":2,"kills":4},"ultimo":{"barriles":3,"cientificos":2,"kills":8},"clave":"cfb85a3d3f084deedf"},{"nombre":"Мама Нолана","puntos":{"kills":1},"ultimo":{"kills":1},"clave":"73b120b03103c0d4f4"},{"nombre":"Крипочек","puntos":{"animales":13,"barriles":23,"kills":2},"ultimo":{"animales":43,"barriles":69,"kills":54},"clave":"b083dd9e4ad787854e"},{"nombre":"ОГУРЧИК","puntos":{"animales":2,"kills":5},"ultimo":{"animales":58,"kills":78},"clave":"3cbe3d1bcf841f668a"},{"nombre":"MI-Jey","puntos":{"animales":1,"barriles":66,"cientificos":7,"kills":7},"ultimo":{"animales":20,"barriles":35,"cientificos":17,"kills":30},"clave":"d8ac452f8ad8695939"},{"nombre":"Grozik","puntos":{"animales":1,"kills":4},"ultimo":{"animales":48,"kills":63},"clave":"31c75bedaf328b8b24"},{"nombre":"adp","puntos":{"barriles":11,"cientificos":2},"ultimo":{"barriles":7,"cientificos":10},"clave":"97715e3385df4fa9a8"},{"nombre":"masita de agua","puntos":{"animales":5,"barriles":23,"kills":5},"ultimo":{"animales":60,"barriles":58,"kills":45},"clave":"ced6850b0fa6968211"},{"nombre":"MadTigas28","puntos":{"animales":7,"barriles":6,"cientificos":2,"kills":4},"ultimo":{"animales":55,"barriles":11,"cientificos":46,"kills":43},"clave":"605bc8ce10847871de"},{"nombre":"joanjordiromero","puntos":{"barriles":2,"kills":2},"ultimo":{"barriles":19,"kills":16},"clave":"9dfc60ce612bea11a5"},{"nombre":"crispin281211","puntos":{"animales":1,"barriles":64,"cientificos":1,"kills":1},"ultimo":{"animales":51,"barriles":83,"cientificos":27,"kills":36},"clave":"943f7b97c11506bcf7"},{"nombre":"NewTonTrack","puntos":{"animales":5,"barriles":68,"cientificos":22,"kills":3},"ultimo":{"animales":45,"barriles":74,"cientificos":38,"kills":60},"clave":"b1e250cb2ef623180d"},{"nombre":"bryancalmaestra11","puntos":{"barriles":12,"kills":1},"ultimo":{"barriles":95,"kills":79},"clave":"adbaa48cef66bea3dd"},{"nombre":"madalena","puntos":{"animales":3,"barriles":21,"cientificos":37,"kills":13},"ultimo":{"animales":29,"barriles":49,"cientificos":33,"kills":55},"clave":"62dac344e7383d919a"},{"nombre":"mbouchkara457","puntos":{"barriles":17},"ultimo":{"barriles":59},"clave":"90306b533e4057f689"}],"fuera":[{"nombre":"kenzohz","puntos":{"animales":1,"cientificos":3},"ultimo":{"animales":1,"cientificos":3},"clave":"8301b439ed145e769c"}],"historico":{},"anterior":{},"evento":null}}</script><script src="datos.js"></script><script>{
+// publicada, los datos salen de su propia rama; en el PC, del archivo de al lado
+const DATA_URL=location.hostname.endsWith('.github.io')?'https://raw.githubusercontent.com/rustjaleo/rustjaleo.github.io/datos/datos.json':'datos.json';
+const KINDS={kills:['Kills','rifle.ak'],raideos:['Raideos','explosive.timed'],cientificos:['Científicos','hazmatsuit_scientist'],animales:['Animales','huntingtrophylarge'],barriles:['Barriles','diesel_barrel'],tanques:['Tanques','icono_tanque.png']};
+const WIPES={full:['Full wipe','Mapa nuevo y recetas a cero.'],map:['Wipe de mapa','Mapa nuevo. Conservas tus recetas.'],update:['Actualización de Rust','Mapa nuevo. Conservas tus recetas. La hora la pone Rust.']};
+const TZ='Europe/Madrid',PAGE=8,STALE=1200;
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Los nombres los eligen los jugadores: siempre entran como texto, nunca como HTML
+const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids);return n};
+const icon=name=>{const i=el('img');i.src=name.endsWith('.png')?name:`https://files.facepunch.com/rust/item/${name}_512.png`;i.alt='';i.width=i.height=92;return i};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fmt=(sec,o)=>new Intl.DateTimeFormat('es-ES',{timeZone:TZ,...o}).format(new Date(sec*1000));
+const LONG={weekday:'long',day:'numeric',month:'long'},HOUR={hour:'2-digit',minute:'2-digit'};
+let data=null,kind='kills',page=0,seen='';
+
+function count(node,to){
+  const from=+node.dataset.v||0;node.dataset.v=to;
+  if(calm||document.hidden||from===to){node.textContent=to;return}
+  const t0=performance.now(),run=t=>{if(+node.dataset.v!==to)return;const k=Math.min(1,(t-t0)/800);node.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(run)};
+  requestAnimationFrame(run);
+}
+const ranking=k=>data.clasificacion.jugadores.filter(p=>p.puntos[k]).sort((a,b)=>b.puntos[k]-a.puntos[k]||a.ultimo[k]-b.ultimo[k]);
+
+/* ---- estado y cuenta atras ---- */
+function status(){
+  const age=Date.now()/1000-data.generado,s=data.servidor,on=s&&age<STALE;
+  $('live').classList.toggle('on',!!on);
+  $('live').lastChild.textContent=age>=STALE?`Datos del ${fmt(data.generado,{day:'numeric',month:'short',...HOUR})}`:on?`${s.jugadores} jugando ahora`:'Apagado o reiniciándose';
+  if($('players')){$('players').parentNode.hidden=!on;if(on){count($('players'),s.jugadores);$('slots').textContent=' / '+s.plazas}}
+}
+function clock(){
+  const now=Date.now()/1000,w=data&&data.wipes.find(w=>w.hora&&w.hora>now);
+  for(const box of document.querySelectorAll('.clock')){
+    box.closest('.wipe').hidden=!w;if(!w)continue;
+    const t=Math.floor(w.hora-now),v=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];
+    if(!box.children.length)['d','h','min','s'].forEach(u=>box.append(el('span','',el('b'),el('small','',u))));
+    v.forEach((n,i)=>{const b=box.children[i].firstChild,s=i?String(n).padStart(2,'0'):String(n);if(b.textContent!==s){b.textContent=s;b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}});
+    box.closest('.wipe').querySelector('.name').textContent=`${WIPES[w.tipo][0]}: ${fmt(w.hora,LONG)}, ${fmt(w.hora,HOUR)}`;
+  }
+}
+
+/* ---- barra con el primero de cada tabla ---- */
+function bar(){
+  const box=$('bar');if(!box)return;
+  const tabs=box.dataset.tabs!==undefined;
+  if(!box.children.length)for(const k in KINDS){
+    const s=el(tabs?'button':'a','',icon(KINDS[k][1]),el('span','num'),el('span','kind',KINDS[k][0]),el('span','who'));
+    if(tabs){s.type='button';s.onclick=()=>{try{history.replaceState(null,'','#'+k)}catch{};pick(k)}}else s.href='clasificacion.html#'+k;
+    s.dataset.k=k;box.append(s);
+  }
+  for(const s of box.children){
+    const first=ranking(s.dataset.k)[0];
+    s.querySelector('.who').textContent=first?first.nombre:'Nadie todavía';
+    if(first)count(s.querySelector('.num'),first.puntos[s.dataset.k]);else s.querySelector('.num').textContent='';
+    if(tabs)s.setAttribute('aria-pressed',s.dataset.k===kind);
+  }
+}
+function pick(k){kind=k;page=0;seen='';bar();board()}
+
+// el nombre lleva a sus estadisticas
+function who(p){if(!p.clave)return el('span','who',p.nombre);const a=el('a','who',p.nombre);a.href='perfil.html#j='+p.clave;return a}
+function board(){
+  if(!$('rows'))return;
+  const list=ranking(kind),q=$('search').value.trim().toLowerCase();
+  const found=list.map((p,i)=>[p,i]).filter(([p,i])=>q?p.nombre.toLowerCase().includes(q):i>2);
+  const pages=Math.max(1,Math.ceil(found.length/PAGE));page=Math.min(page,pages-1);
+  const cut=found.slice(page*PAGE,(page+1)*PAGE);
+  // sin cambios no se redibuja: si no, las animaciones saltarian cada minuto
+  const key=JSON.stringify([kind,page,q,list.slice(0,3).map(p=>[p.nombre,p.puntos[kind]]),cut.map(([p,i])=>[i,p.nombre,p.puntos[kind]])]);
+  if(key===seen)return;
+  const top=JSON.stringify([kind,list.slice(0,3).map(p=>[p.nombre,p.puntos[kind]])]);
+  if($('top').dataset.key!==top){
+    $('top').dataset.key=top;
+    $('top').replaceChildren(...[0,1,2].map(i=>{const p=list[i],b=el('b');if(p)count(b,p.puntos[kind]);return el('li','',el('span','pos',i+1),p?who(p):el('span','who','Puesto libre'),b)}));
+  }
+  seen=key;
+  const best=list.length?list[0].puntos[kind]:1;
+  $('rows').replaceChildren(...cut.map(([p,i],n)=>{
+    const li=el('li','',el('span','pos',i+1),who(p),el('b','',p.puntos[kind]));
+    li.style.setProperty('--w',p.puntos[kind]/best*100+'%');li.style.setProperty('--i',n);return li;
+  }));
+  if(!cut.length)$('rows').append(el('li','none',q?'Nadie con ese nombre en esta tabla.':'Aún no hay nadie más.'));
+  $('page').textContent=`Página ${page+1} de ${pages}`;$('prev').disabled=!page;$('nextp').disabled=page>=pages-1;
+}
+if($('rows')){
+  const fromHash=()=>{const k=location.hash.slice(1);return KINDS[k]?k:'kills'};
+  kind=fromHash();addEventListener('hashchange',()=>data&&pick(fromHash()));
+  $('search').oninput=()=>{page=0;if(data)board()};
+  $('prev').onclick=()=>{page--;board()};$('nextp').onclick=()=>{page++;board()};
+}
+
+/* ---- perfil: Steam devuelve el numero de cuenta y con el se saca la clave publica del jugador.
+   No hay nada secreto detras: las estadisticas de todos son publicas, entrar solo sirve para encontrar las tuyas. */
+const LIVE='https://rustjaleo.github.io/perfil.html',MINE='rustjaleo-perfil';
+const TITLES={kills:'Asesino',raideos:'Raideador',cientificos:'Cazacientíficos',animales:'Cazador',barriles:'Rompebarriles',tanques:'Destructor de tanques'};
+const store={get:()=>{try{return localStorage.getItem(MINE)}catch{return null}},set:v=>{try{v?localStorage.setItem(MINE,v):localStorage.removeItem(MINE)}catch{}}};
+let mine=null,drawn='';
+async function steamKey(id){
+  const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(id),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('rustjaleo-perfil'),iterations:200000},k,72);
+  return[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function profile(){
+  if(!$('me'))return;
+  const other=(location.hash.match(/^#j=([0-9a-f]{18})$/)||[])[1],key=other||mine,own=!!key&&key===mine;
+  $('enter').hidden=!!key;$('me').hidden=!key;if(!key){drawn='';return}
+  const c=data.clasificacion,past=(c.historico||{})[key],off=(c.fuera||[]).find(p=>p.clave===key),p=off||c.jugadores.find(p=>p.clave===key),name=(p||past||{}).nombre;
+  const sign=JSON.stringify([key,own,p,past,c.jugadores.map(p=>p.puntos)]);if(sign===drawn)return;drawn=sign;
+  $('leave').hidden=!own;$('share').hidden=!name;
+  $('mstats').hidden=!p;$('mpast').hidden=!past;$('msince').textContent=c.desde?`Contando desde el ${fmt(c.desde,LONG)}. Se pone a cero en cada wipe.`:'';
+  const places=Object.keys(KINDS).map(k=>{
+    const n=p&&p.puntos[k]||0,list=ranking(k),at=off?-1:list.indexOf(p);let text;
+    if(off)text='Fuera de la clasificación';
+    else if(at<0)text='Todavía nada';
+    else if(!at)text='El primero de '+list.length;
+    else{const up=list[at-1],gap=up.puntos[k]-n+1;text=`A ${gap} de adelantar a ${up.nombre}`}
+    return{k,n,at,of:list.length,text};
+  });
+  const best=places.filter(x=>x.at>=0).sort((a,b)=>a.at/a.of-b.at/b.of||a.at-b.at)[0];
+  $('mtag').textContent=own?'Tu perfil':'Perfil de jugador';
+  $('mname').textContent=name||(own?'Aún no tienes estadísticas':'Jugador no encontrado');
+  $('mtext').textContent=!name?(own?'Entra al servidor, rompe un barril o caza algo y vuelve en unos minutos.':'Puede que todavía no haya puntuado en este wipe.')
+    :best?`${TITLES[best.k]}: puesto ${best.at+1} de ${best.of} en ${KINDS[best.k][0].toLowerCase()}`:off?'Del equipo de RustJaleo: no compite en la clasificación.':'Sin puntos en este wipe.';
+  $('mstats').replaceChildren(...places.map((x,i)=>{
+    const b=el('b');count(b,x.n);
+    const li=el('li',x.at===0?'first':'',icon(KINDS[x.k][1]),el('div','',b,el('span','kind',KINDS[x.k][0])),el('span','place',x.at>=0?`${x.at+1}.º`:''),el('small','',x.text));
+    li.style.setProperty('--i',i);return li;
+  }));
+  if(past)$('msums').replaceChildren(...Object.keys(KINDS).map(k=>el('li','',el('b','',past.puntos[k]||0),' '+KINDS[k][0].toLowerCase())));
+}
+if($('me')){
+  const q=new URLSearchParams(location.search),id=((q.get('openid.claimed_id')||'').match(/^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/)||[])[1];
+  mine=store.get();if(!/^[0-9a-f]{18}$/.test(mine||''))mine=null;
+  if(q.has('openid.mode'))try{history.replaceState(null,'',location.pathname)}catch{}
+  if(id){$('enter').hidden=true;$('wait').hidden=false;steamKey(id).then(k=>{mine=k;store.set(k)}).catch(console.error).finally(()=>{$('wait').hidden=true;$('enter').hidden=!!mine;if(data)profile()})}
+  $('steam').onclick=()=>{
+    if(!location.protocol.startsWith('http')){location.href=LIVE;return}
+    const back=location.origin+location.pathname,any='http://specs.openid.net/auth/2.0/identifier_select';
+    location.href='https://steamcommunity.com/openid/login?'+new URLSearchParams({'openid.ns':'http://specs.openid.net/auth/2.0','openid.mode':'checkid_setup','openid.return_to':back,'openid.realm':location.origin,'openid.identity':any,'openid.claimed_id':any});
+  };
+  $('leave').onclick=()=>{mine=null;store.set(null);try{history.replaceState(null,'',location.pathname)}catch{}profile()};
+  $('share').onclick=async()=>{const key=(location.hash.match(/^#j=([0-9a-f]{18})$/)||[])[1]||mine;try{await navigator.clipboard.writeText(LIVE+'#j='+key);$('share').textContent='Enlace copiado'}catch{$('share').textContent='No se pudo copiar'}setTimeout(()=>$('share').textContent='Copiar enlace',2000)};
+  addEventListener('hashchange',()=>data&&profile());
+}
+
+/* ---- el resto de paginas ---- */
+function render(){
+  const c=data.clasificacion;
+  status();clock();bar();board();profile();
+  if($('since'))$('since').textContent=(c.desde?`Contando desde el ${fmt(c.desde,LONG)}. `:'')+`Actualizado a las ${fmt(data.generado,HOUR)}, hora de España.`;
+  if($('event')){
+    const e=c.evento;$('event').hidden=!e;
+    if(e)$('event').replaceChildren(el('h2','','Evento en marcha: '+KINDS[e.tipo][0]),el('p','',`Termina el ${fmt(e.fin,LONG)} a las ${fmt(e.fin,HOUR)}. `+(e.top.length?`Va primero ${e.top[0][0]} con ${e.top[0][1]}.`:'Todavía no ha puntuado nadie.')));
+    const win=Object.entries(c.anterior);$('winners').hidden=!win.length;
+    $('winners').lastElementChild.replaceChildren(...win.map(([k,p])=>el('li','',KINDS[k][0]+': ',el('b','',p.nombre),` (${p.total})`)));
+  }
+  if($('dates')){
+    $('daily').textContent='Horas de España.'+(data.reinicio?` El servidor también se reinicia cada día a las ${data.reinicio}; ahí no se pierde nada.`:'');
+    const key=JSON.stringify(data.wipes);
+    if($('dates').dataset.key!==key){$('dates').dataset.key=key;$('dates').replaceChildren(...data.wipes.map((w,i)=>{
+      const at=w.hora||Date.parse(w.dia+'T12:00:00Z')/1000,li=el('li','',el('span','kind '+w.tipo,WIPES[w.tipo][0]),el('h3','',cap(fmt(at,LONG))+(w.hora?', '+fmt(at,HOUR):'')),el('span','what',WIPES[w.tipo][1]));
+      li.style.setProperty('--i',i);return li}))}
+  }
+  if($('map')){$('view').hidden=!data.mapa;$('nomap').hidden=!!data.mapa;if(data.mapa&&$('map').getAttribute('src')!==data.mapa)$('map').src=data.mapa}
+  if($('rules'))$('rules').replaceChildren(...data.reglas.map(r=>el('section','',el('h2','',r.titulo),el('ul','',...r.puntos.map(t=>el('li','',t))))));
+  if($('cmd'))$('cmd').textContent=data.conectar;
+  const address=data.conectar.split(' ').pop();
+  if(/^[\w.-]+:\d+$/.test(address))for(const a of document.querySelectorAll('.play'))a.href=`steam://run/252490//+connect%20${address}`;
+  if(/^https:\/\/discord\.gg\//.test(data.discord))for(const a of document.querySelectorAll('.discord'))a.href=data.discord;
+}
+/* Con la web publicada se lee datos.json; abierta como archivo, el navegador solo deja cargarlo como script */
+const viaScript=()=>new Promise((ok,no)=>{const t=el('script');t.src='datos.js?t='+Date.now();t.onload=()=>{t.remove();ok(window.DATOS)};t.onerror=()=>{t.remove();no(Error('datos.js'))};document.head.append(t)});
+const viaFetch=async()=>{const r=await fetch(DATA_URL+'?t='+Math.floor(Date.now()/60000));if(!r.ok)throw Error(r.status);return r.json()};
+async function load(){
+  try{data=await(location.protocol.startsWith('http')?viaFetch().catch(viaScript):viaScript());render()}
+  catch(e){console.error(e);if(data)status();else $('live').lastChild.textContent='Sin datos en directo'}
+}
+if(window.DATOS){data=window.DATOS;render()}
+load();setInterval(load,60000);setInterval(clock,1000);
+
+for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{
+  const text=data?data.conectar:'client.connect 85.56.93.182:28015';
+  try{await navigator.clipboard.writeText(text);b.textContent='Copiado: pégalo en F1'}catch{b.textContent=text}
+  setTimeout(()=>b.textContent='Copiar comando',3500);
+};
+$('burger').onclick=()=>{const open=document.querySelector('.menu').classList.toggle('open');$('burger').setAttribute('aria-expanded',open);$('burger').textContent=open?'Cerrar':'Menú'};
+
+/* ---- guia: un paso por pantalla ---- */
+if($('guide')){
+  const steps=[...document.querySelectorAll('.step')],dots=[...document.querySelectorAll('.dots a')],parts=[...document.querySelectorAll('.part')],tabs=[...$('switch').children];
+  let at=0;
+  const go=n=>{location.hash='paso-'+(Math.max(0,Math.min(steps.length-1,n))+1)};
+  const show=()=>{
+    const h=location.hash.slice(1),part=['teclas','palabras'].includes(h)?h:'paso',m=h.match(/^paso-(\d+)$/);
+    parts.forEach((p,i)=>{p.hidden=p.dataset.p!==part;tabs[i].toggleAttribute('aria-current',!p.hidden)});
+    if(m)at=Math.min(steps.length,Math.max(1,+m[1]))-1;
+    steps.forEach((s,i)=>s.hidden=i!==at);
+    dots.forEach((d,i)=>{d.className=i<at?'past':'';d.toggleAttribute('aria-current',i===at)});
+    $('gnum').textContent=`Paso ${at+1} de ${steps.length}`;$('gprev').disabled=!at;$('gnext').hidden=at===steps.length-1;
+    scrollTo(0,0);
+  };
+  $('gprev').onclick=()=>go(at-1);$('gnext').onclick=()=>go(at+1);
+  // las pestanas no deben hacer saltar la pagina hasta el paso
+  addEventListener('hashchange',show);show();
+  const press=b=>{for(const o of $('keys').querySelectorAll('button'))o.classList.toggle('hit',o===b);$('keysay').replaceChildren(el('kbd','',b.textContent),b.dataset.t)};
+  $('keys').onclick=e=>{const b=e.target.closest('button');if(b)press(b)};
+  addEventListener('keydown',e=>{
+    const open=parts.find(p=>!p.hidden).dataset.p;if(e.target.matches('input'))return;
+    if(open==='paso'){if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)}
+    if(open==='teclas'&&!e.altKey&&!e.metaKey){
+      const b=$('keys').querySelector(`[data-c="${CSS.escape(e.code)}"]`);if(!b)return;
+      // Tab se deja libre si ya hay algo enfocado: hace falta para moverse con el teclado
+      if(e.code==='Tab'&&document.activeElement!==document.body)return;
+      if(['Tab','Space','F1','F7'].includes(e.code)&&!(e.code==='Space'&&e.target.closest('button,a')))e.preventDefault();
+      press(b)}
+  });
+  const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  $('word').oninput=()=>{const q=plain($('word').value.trim());for(const li of $('words').children)li.hidden=!plain(li.textContent).includes(q)};
+}
+
+/* ---- tiktok ---- */
+if($('vids'))$('vids').replaceChildren(...window.TIKTOKS.videos.filter(v=>/^https:\/\/www\.tiktok\.com\/@/.test(v.url)).map(v=>{
+  const film=el('video');Object.assign(film,{muted:true,loop:true,playsInline:true,autoplay:!calm,poster:v.clip+'.jpg',src:v.clip+'.mp4'});film.setAttribute('aria-hidden','true');
+  const a=el('a','vid',el('div','pic',film,el('span','','Ver en TikTok')),el('div','txt',el('h3','',v.titulo),el('p','',v.texto||'')));
+  a.href=v.url;a.target='_blank';a.rel='noopener';return a;
+}));
+
+/* ---- discord: la lista sale del widget publico, que se activa en los ajustes del servidor ---- */
+const GUILD='1506813460472922192',INVITE='QypHVasDVN',API='https://discord.com/api/v10/';
+async function discord(){
+  const get=async u=>{const r=await fetch(API+u);if(!r.ok)throw Error(r.status);return r.json()};
+  const [total,widget]=await Promise.allSettled([get(`invites/${INVITE}?with_counts=true`),get(`guilds/${GUILD}/widget.json`)]);
+  const n=total.value;
+  for(const c of document.querySelectorAll('.dcount'))c.textContent=n?`${n.approximate_presence_count} conectados`:'RustJaleo';
+  if(!$('dpeople'))return;
+  if(n)$('dtotal').textContent=`Ya somos ${n.approximate_member_count}. Ven a hacer jaleo`;
+  if(!widget.value){$('dpeople').replaceChildren(el('li','none','La lista de nombres no está disponible ahora. Entra y salúdanos.'));return}
+  const state={online:'Conectado',idle:'Ausente',dnd:'No molestar'};
+  const people=widget.value.members.sort((a,b)=>!!b.game-!!a.game||a.username.localeCompare(b.username,'es'));
+  $('dpeople').replaceChildren(...people.map((m,i)=>{
+    const face=el('span','face '+(state[m.status]?m.status:'online'));face.title=state[m.status]||'';
+    if(/^https:\/\/cdn\.discordapp\.com\//.test(m.avatar_url)){const im=el('img');im.src=m.avatar_url;im.alt='';im.loading='lazy';face.append(im)}
+    const li=el('li','',face,el('b','',m.username),el('span','game',m.game?.name||''));li.style.setProperty('--i',Math.min(i,20));return li;
+  }));
+  if(!people.length)$('dpeople').append(el('li','none','Ahora mismo no hay nadie conectado.'));
+}
+if(document.querySelector('.dcount')){discord();setInterval(discord,120000)}
+
+/* ---- mapa: arrastrar y acercar ---- */
+if($('map')){
+  const view=$('view'),img=$('map'),fingers=new Map();let s=1,x=0,y=0,fit=1;
+  const put=()=>{
+    const w=img.naturalWidth*s,h=img.naturalHeight*s,W=view.clientWidth,H=view.clientHeight;
+    x=w<W?(W-w)/2:Math.min(0,Math.max(W-w,x));y=h<H?(H-h)/2:Math.min(0,Math.max(H-h,y));
+    img.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  };
+  const zoom=(k,cx=view.clientWidth/2,cy=view.clientHeight/2)=>{const n=Math.min(2.5,Math.max(fit,s*k));x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;put()};
+  const reset=()=>{if(!img.naturalWidth||!view.clientWidth)return;fit=Math.min(view.clientWidth/img.naturalWidth,view.clientHeight/img.naturalHeight);s=fit;x=y=0;put()};
+  img.onload=reset;if(img.complete)reset();const ro=new ResizeObserver(reset);ro.observe(view);
+  view.onwheel=e=>{e.preventDefault();const r=view.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)};
+  view.onpointerdown=e=>{if(e.target.closest('button'))return;view.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY])};
+  view.onpointermove=e=>{
+    const old=fingers.get(e.pointerId);if(!old)return;
+    const other=[...fingers].find(([id])=>id!==e.pointerId);
+    if(other){const r=view.getBoundingClientRect(),o=other[1],d=p=>Math.hypot(p[0]-o[0],p[1]-o[1])||1;zoom(d([e.clientX,e.clientY])/d(old),(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}
+    else{x+=e.clientX-old[0];y+=e.clientY-old[1];put()}
+    fingers.set(e.pointerId,[e.clientX,e.clientY]);
+  };
+  view.onpointerup=view.onpointercancel=e=>fingers.delete(e.pointerId);
+  $('zin').onclick=()=>zoom(1.5);$('zout').onclick=()=>zoom(1/1.5);$('zall').onclick=reset;
+}
+
+/* ---- fondo en video; en el movil se queda la imagen ---- */
+const art=document.querySelector('.art');
+if(!calm&&innerWidth>820&&!navigator.connection?.saveData){art.src=`fondo_${document.body.dataset.fondo}.mp4`;art.play().catch(()=>{})}
+}
+</script></body></html>
